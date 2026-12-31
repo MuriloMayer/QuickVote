@@ -1,80 +1,82 @@
 # QuickVote
 
-*Um sistema de votação completo, desenvolvido 100% em PHP com Laravel, HTML e SCSS.*
+QuickVote is a Laravel application for creating polls, managing their
+options and recording votes. It includes user registration and login,
+a paginated poll list and a view of the votes for each option.
 
-## 📋 Sobre o Projeto
+## Features
 
-QuickVote é uma plataforma de votação moderna e fácil de usar, projetada para permitir a criação, gerenciamento e participação em enquetes de forma intuitiva. Construída com Cleam-Code e desenvolvida com Laravel, o projeto oferece uma interface limpa e estilizada com SCSS para proporcionar uma experiência agradável aos usuários.
+- Create polls with a title, start date, end date and at least three options.
+- Add or remove options while preparing a poll.
+- Browse a paginated list of polls.
+- Register an account, sign in and view poll options and vote counts.
 
-## 🚀 Funcionalidades
+## Tech stack
 
-- **Criação de enquetes**: Configure enquetes com títulos, datas de início e término.
-- **Gerenciamento dinâmico de opções**: Adicione e remova opções de respostas com facilidade.
-- **Interface intuitiva**: UI amigável com design responsivo para todos os dispositivos.
-- **Paginação e navegação simples**: Explore facilmente as enquetes disponíveis.
+- PHP and Laravel
+- MySQL, as configured in the example environment file
+- Blade templates, JavaScript and SCSS
+- Laravel Mix for frontend assets
 
-## 🛠️ Tecnologias Utilizadas
+See `composer.json` and `package.json` for the declared dependencies.
 
-- **Back-end**: [PHP](https://www.php.net/) com [Laravel](https://laravel.com/)
-- **Front-end**: [HTML](https://developer.mozilla.org/pt-BR/docs/Web/HTML), [SCSS](https://sass-lang.com/)
-- **Banco de dados**: Suporte para diferentes SGBDs, configurável no Laravel
+## Getting started
 
-## 📦 Como Configurar o Projeto
+You will need PHP, Composer, Node.js, npm and a MySQL database. The
+project declares PHP `^8.0` and Laravel `^9.0`.
 
-1. **Clone este repositório:**
+1. Clone the repository:
+
    ```bash
-   git clone https://github.com/seu-usuario/quickvote.git
+   git clone https://github.com/MuriloMayer/QuickVote.git
+   cd QuickVote
    ```
-2. **Instale as dependências do Composer:**
+
+2. Install PHP dependencies and create an environment file:
+
    ```bash
    composer install
-   ```
-3. **Configure o arquivo .env para o banco de dados:***
-   ```bash
    cp .env.example .env
-   ```
-   Edite o arquivo .env com suas configurações de banco de dados. Por padrão, o projeto está configurado para utilizar MySQL.
-
-4. **Gere a chave da aplicação:***
-   ```bash
    php artisan key:generate
    ```
-   
-5. **Execute as migrações para criar as tabelas no banco de dados:***
+
+3. Create a local MySQL database and update the `DB_*` values in `.env`
+   to match your database configuration.
+
+4. Run the migrations:
+
    ```bash
    php artisan migrate
    ```
 
-6. **Inicie o servidor local:***
+5. Install and build the frontend assets:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+6. Start the application:
+
    ```bash
    php artisan serve
    ```
 
-7. **Acesse o projeto no navegador:***
-   ```bash
-   http://localhost:8000
-   ```
+   Open the local address shown in the terminal.
 
-## 🎨 Como Contribuir
+## Limitations
 
-1. Faça um fork do projeto.
-2. Crie uma nova branch com sua funcionalidade/correção: `git checkout -b minha-feature`
-3. Commit suas alterações: `git commit -m 'Adiciona nova funcionalidade'`
-4. Envie para a branch principal: `git push origin minha-feature`
-5. Abra um Pull Request
+QuickVote is a prototype and is not suitable for elections or other
+high-stakes voting.
 
-## 🤝 Contribuidores
+- The browser uses local storage to discourage repeat voting, but the
+  server does not enforce one vote per user.
+- Saving changes to a poll resets the vote counts of the options
+  processed by the update.
+- Authentication and authorization around poll creation, editing and
+  voting need further review before public use.
+- The interface and validation messages are in Portuguese.
 
-Agradecimentos a todos que contribuíram para o desenvolvimento deste projeto! ❤️
+## Project
 
-## 📝 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
-## 📧 Contato
-
-Para dúvidas ou sugestões, entre em contato:
-
-- **Email**: [murilomayer@live.com](mailto:murilomayer@live.com)
-- **LinkedIn**: [Murilo Mayer Van Nouhuys](https://www.linkedin.com/in/murilomayer)
-
+GitHub: [MuriloMayer](https://github.com/MuriloMayer)
